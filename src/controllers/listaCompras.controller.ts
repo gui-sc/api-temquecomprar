@@ -50,7 +50,7 @@ export class ListaComprasController {
         throw new UnauthorizedError('Usuário não autenticado');
       }
 
-      const id = parseInt(req.params.id, 10);
+      const id = Number.parseInt(req.params.id, 10);
       const item = await listaComprasService.toggleComprado(id, req.user.familiaId);
 
       res.json({
@@ -68,7 +68,7 @@ export class ListaComprasController {
         throw new UnauthorizedError('Usuário não autenticado');
       }
 
-      const id = parseInt(req.params.id, 10);
+      const id = Number.parseInt(req.params.id, 10);
       await listaComprasService.delete(id, req.user.familiaId);
 
       res.json({
