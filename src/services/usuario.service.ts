@@ -1,7 +1,6 @@
 import { pool } from '../config/database';
 import { Usuario, UsuarioCreate, UsuarioResponse } from '../models/Usuario';
 import { hashPassword } from '../utils/bcrypt';
-import { NotFoundError, ConflictError } from '../utils/errors';
 
 export class UsuarioService {
   async create(data: UsuarioCreate, familiaId: number): Promise<Usuario> {
